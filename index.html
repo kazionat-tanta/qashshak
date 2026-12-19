@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>قشّك — من قش الأرز لدخل</title>
+<meta name="description" content="حاسبة عائد قش الأرز، ودليل مواقع التجميع، وتسجيل للفلاحين والمشترين. أرقام رسمية بمصادرها.">
+<meta name="theme-color" content="#0f5132">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230f5132'/><text y='72' x='50' font-size='58' text-anchor='middle' fill='%23f2c14e'>ق</text></svg>">
+<style>
+:root{
+  --green:#0f5132; --green-2:#14663f; --amber:#f2c14e; --amber-2:#d9a521;
+  --ink:#12211a; --muted:#5d6f64; --line:#dfe8e1; --bg:#f6f8f5; --card:#fff;
+  --radius:16px; --shadow:0 1px 2px rgba(16,40,28,.06),0 8px 24px rgba(16,40,28,.06);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  font-family:"Noto Kufi Arabic","Segoe UI",system-ui,-apple-system,"Helvetica Neue",sans-serif;
+  background:var(--bg); color:var(--ink); font-size:15px; line-height:1.65;
+  padding-bottom:78px;
+}
+a{color:var(--green-2)}
+header.top{
+  background:linear-gradient(160deg,var(--green) 0%,#0b3f27 100%);
+  color:#fff; padding:18px 16px 22px; border-radius:0 0 22px 22px;
+}
+header.top .brand{display:flex;align-items:center;gap:10px}
+header.top .logo{
+  width:42px;height:42px;border-radius:12px;background:var(--amber);color:var(--green);
+  display:grid;place-items:center;font-size:24px;font-weight:700;flex:0 0 auto;
+}
+header.top h1{font-size:22px;margin:0;line-height:1.25}
+header.top p{margin:4px 0 0;font-size:12.5px;color:#cfe3d6}
+main{max-width:720px;margin:0 auto;padding:14px 14px 10px}
+.screen{display:none}
+.screen.active{display:block;animation:fade .18s ease}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px;margin-bottom:12px;box-shadow:var(--shadow)}
+.card h2{font-size:16px;margin:0 0 8px}
+.card h3{font-size:14px;margin:14px 0 6px;color:var(--green)}
+.muted{color:var(--muted);font-size:12.5px}
+.field{margin-bottom:12px}
+.field label{display:block;font-size:13px;font-weight:600;margin-bottom:5px}
+input[type=number],input[type=text],input[type=tel],select,textarea{
+  width:100%;padding:11px 12px;border:1.5px solid var(--line);border-radius:12px;font:inherit;
+  background:#fff;color:var(--ink);
+}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--green-2);box-shadow:0 0 0 3px rgba(20,102,63,.12)}
+input[type=range]{width:100%;accent-color:var(--green-2);height:34px}
+.range-row{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.range-val{font-weight:700;color:var(--green);font-size:15px;white-space:nowrap}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;
+  padding:13px 16px;border-radius:13px;border:0;font:inherit;font-weight:700;cursor:pointer;
+  background:var(--green);color:#fff;
+}
+.btn:active{transform:translateY(1px)}
+.btn.alt{background:var(--amber);color:#3d2c00}
+.btn.ghost{background:#fff;color:var(--green);border:1.5px solid var(--line)}
+.btn.small{width:auto;padding:9px 13px;font-size:13px;border-radius:11px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.result{background:linear-gradient(160deg,#0f5132,#12603a);color:#fff;border-radius:var(--radius);padding:16px;margin-bottom:12px}
+.result .big{font-size:30px;font-weight:700;line-height:1.2;margin:2px 0 0}
+.result .lbl{font-size:12.5px;color:#cfe3d6}
+.result .row{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.12);font-size:14px}
+.result .row:last-child{border-bottom:0}
+.result .row b{font-weight:700}
+.warn{background:#fff8e6;border:1px solid #f2dfa8;border-radius:12px;padding:11px 13px;font-size:13px;color:#5a4400}
+.warn b{color:#8a5a00}
+.pill{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;background:#eef4ef;color:var(--green);border:1px solid #d6e3da;font-weight:600}
+.pill.reg{background:#fff4d6;border-color:#efdca4;color:#7a5b00}
+.pill.off{background:#e8f2ec;border-color:#c9e0d2;color:#0f5132}
+.site{display:flex;gap:11px;padding:11px 0;border-bottom:1px dashed var(--line)}
+.site:last-child{border-bottom:0}
+.site .ic{width:38px;height:38px;border-radius:11px;background:#eef4ef;display:grid;place-items:center;font-size:18px;flex:0 0 auto}
+.site .body{flex:1;min-width:0}
+.site .name{font-weight:700;font-size:14px}
+.site .meta{font-size:12.5px;color:var(--muted)}
+.site .dist{font-size:12px;color:var(--green);font-weight:700;white-space:nowrap}
+.govcard{border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px;background:#fff}
+.govcard .head{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.govcard .big{font-size:19px;font-weight:700;color:var(--green)}
+nav.tabs{
+  position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);
+  display:flex;padding:6px 4px calc(6px + env(safe-area-inset-bottom));z-index:50;
+  box-shadow:0 -6px 20px rgba(16,40,28,.06);
+}
+nav.tabs button{
+  flex:1;background:none;border:0;font:inherit;font-size:11.5px;color:var(--muted);
+  display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 2px;cursor:pointer;border-radius:12px;
+}
+nav.tabs button .ic{font-size:19px;line-height:1}
+nav.tabs button.on{color:var(--green);font-weight:700;background:#eef4ef}
+table.src{width:100%;border-collapse:collapse;font-size:12.5px}
+table.src td{padding:7px 4px;border-bottom:1px solid var(--line);vertical-align:top}
+table.src td:first-child{width:58%}
+.badge{font-size:10.5px;padding:1px 6px;border-radius:6px;background:#eef4ef;color:var(--green);border:1px solid #d6e3da;white-space:nowrap}
+.badge.est{background:#fdf1e6;border-color:#f0d3b3;color:#8a5300}
+.reg-item{font-size:12.5px;padding:8px 0;border-bottom:1px dashed var(--line)}
+.reg-item:last-child{border-bottom:0}
+footer.site-footer{max-width:720px;margin:6px auto 0;padding:0 14px 14px;color:var(--muted);font-size:11.5px;text-align:center}
+.toast{
+  position:fixed;bottom:92px;right:50%;transform:translateX(50%) translateY(10px);
+  background:#12211a;color:#fff;padding:11px 16px;border-radius:12px;font-size:13px;opacity:0;
+  transition:.25s;pointer-events:none;z-index:99;max-width:88vw;text-align:center;
+}
+.toast.show{opacity:1;transform:translateX(50%) translateY(0)}
+@media(min-width:760px){
+  header.top{padding:26px 24px 28px;border-radius:0 0 26px 26px}
+  header.top h1{font-size:26px}
+  main{padding:18px 18px 10px}
+  .result .big{font-size:34px}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-calc" viewBox="0 0 24 24"><rect x="4" y="2.5" width="16" height="19" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="7.5" y="5.5" width="9" height="4" rx="1" fill="currentColor"/><circle cx="8.6" cy="13" r="1.2" fill="currentColor"/><circle cx="12" cy="13" r="1.2" fill="currentColor"/><circle cx="15.4" cy="13" r="1.2" fill="currentColor"/><circle cx="8.6" cy="17" r="1.2" fill="currentColor"/><circle cx="12" cy="17" r="1.2" fill="currentColor"/><circle cx="15.4" cy="17" r="1.2" fill="currentColor"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 2.5c-3.9 0-7 3.1-7 7 0 5.2 7 12 7 12s7-6.8 7-12c0-3.9-3.1-7-7-7z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="9.4" r="2.6" fill="currentColor"/></symbol>
+<symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M14.5 6.5l3 3" stroke="currentColor" stroke-width="1.8"/></symbol>
+<symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 2.8h7l5 5v13.4H6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M13 2.8v5h5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9 13h6M9 16.5h6" stroke="currentColor" stroke-width="1.8"/></symbol>
+</defs></svg>
+<header class="top">
+  <div class="brand">
+    <div class="logo"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21V8" stroke="#0f5132" stroke-width="1.9" stroke-linecap="round"/><path d="M12 12c-2.6 0-4.4-1.7-4.4-4.2C10.2 7.8 12 9.4 12 12z" fill="#0f5132"/><path d="M12 12c2.6 0 4.4-1.7 4.4-4.2C13.8 7.8 12 9.4 12 12z" fill="#0f5132"/><path d="M12 16.6c-2.6 0-4.4-1.7-4.4-4.2 2.6 0 4.4 1.6 4.4 4.2z" fill="#0f5132"/><path d="M12 16.6c2.6 0 4.4-1.7 4.4-4.2-2.6 0-4.4 1.6-4.4 4.2z" fill="#0f5132"/></svg></div>
+    <div>
+      <h1>قشّك</h1>
+      <p>قش الأرز بدل ما تحرقه… اعرف قيمته، ولاقي اللي يشتريه</p>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <!-- ===== CALC ===== -->
+  <section class="screen active" id="s-calc">
+    <div class="card">
+      <h2>احسب عائد القش بتاعك</h2>
+      <p class="muted" style="margin-top:-4px">الأرقام بتتحسب على أساس إن الفدان الواحد بينتج 2 طن قش — رقم وزارة الزراعة واستصلاح الأراضي (المصدر في تبويب «المصادر»).</p>
+
+      <div class="field">
+        <label for="fed">عدد الأفدنة المزروعة أرز</label>
+        <input id="fed" type="number" inputmode="decimal" min="0" step="0.5" value="5">
+      </div>
+
+      <div class="field">
+        <label for="gov">المحافظة</label>
+        <select id="gov"></select>
+      </div>
+
+      <div class="field">
+        <div class="range-row"><label for="price">سعر الطن اللي هتبيعه بيه</label><span class="range-val" id="pricev">400 جنيه</span></div>
+        <input id="price" type="range" min="0" max="1000" step="25" value="400">
+        <div class="muted">الأسعار المنشورة بتتراوح بين 250 و800 جنيه للطن حسب الموسم والقرب من المشتري. غيّر الرقم على اللي متاح لك فعلًا.</div>
+      </div>
+
+      <div class="field">
+        <div class="range-row"><label for="haul">تكلفة النقل للطن</label><span class="range-val" id="haulv">100 جنيه</span></div>
+        <input id="haul" type="range" min="0" max="300" step="10" value="100">
+        <div class="muted">لو هتنقل بنفسك أو الجرار بتاعك، خليها صفر.</div>
+      </div>
+    </div>
+
+    <div class="result" id="calcOut"></div>
+
+    <div class="warn" id="burnWarn">
+      <b>لو حرقت:</b> مفيش دخل، ومخالفة (محضر + غرامة) لأن الحرق المكشوف مخالف لقانون تنظيم إدارة المخلفات 202/2020، وكمان بتخسر السماد اللي كان ممكن يرجع للأرض.
+    </div>
+
+    <div class="card" id="govPotential"></div>
+  </section>
+
+  <!-- ===== DIRECTORY ===== -->
+  <section class="screen" id="s-dir">
+    <div class="card">
+      <h2>دليل مواقع التجميع والمشترين</h2>
+      <p class="muted" style="margin-top:-4px">
+        الأعداد الرسمية لكل محافظة منشورة، لكن <b>أسماء المواقع وعناوينها مش منشورة رسميًا</b>. فالدليل بيعرض المواقع اللي اتعلن عنها بالاسم في الأخبار بمصدرها، والمواقع اللي أصحابها سجلوها من التطبيق. كل سطر مكتوب جنبه مصدره.
+      </p>
+      <button class="btn ghost small" id="locBtn">رتّب حسب قربك مني</button>
+      <div class="muted" id="locMsg" style="margin-top:8px"></div>
+    </div>
+
+    <div id="govCards"></div>
+
+    <div class="card">
+      <h2>المواقع المسجلة والمعلنة</h2>
+      <div id="siteList"></div>
+    </div>
+  </section>
+
+  <!-- ===== REGISTER ===== -->
+  <section class="screen" id="s-reg">
+    <div class="card">
+      <h2>سجّل نفسك في الدليل</h2>
+      <p class="muted" style="margin-top:-4px">التسجيل بيوصلك على واتساب المنظّم في نفس اللحظة، وبيتحفظ كمان على جهازك. مفيش بيانات بتتبعت لأي مكان تاني.</p>
+
+      <div class="field">
+        <label for="rtype">أنا</label>
+        <select id="rtype">
+          <option value="فلاح عنده قش">فلاح عندي قش</option>
+          <option value="مشتري / تاجر">مشتري / تاجر</option>
+          <option value="محطة كبس أو فرم">محطة كبس أو فرم</option>
+        </select>
+      </div>
+      <div class="grid2">
+        <div class="field"><label for="rname">الاسم</label><input id="rname" type="text" placeholder="اسمك"></div>
+        <div class="field"><label for="rphone">الموبايل</label><input id="rphone" type="tel" inputmode="tel" placeholder="01xxxxxxxxx"></div>
+      </div>
+      <div class="grid2">
+        <div class="field"><label for="rgov">المحافظة</label><select id="rgov"></select></div>
+        <div class="field"><label for="rmarkaz">المركز / المدينة</label><input id="rmarkaz" type="text" placeholder="مثال: طنطا"></div>
+      </div>
+      <div class="grid2">
+        <div class="field"><label for="rqty">الكمية (طن)</label><input id="rqty" type="number" inputmode="decimal" min="0" step="0.5" placeholder="10"></div>
+        <div class="field"><label for="rprice">السعر (جنيه/طن)</label><input id="rprice" type="number" inputmode="numeric" min="0" step="25" placeholder="400"></div>
+      </div>
+      <div class="field"><label for="rnote">ملاحظة (اختياري)</label><textarea id="rnote" rows="2" placeholder="مثال: القش جاف ومكبوس، متاح من أول الأسبوع"></textarea></div>
+
+      <button class="btn" id="sendWa">سجّل وابعت على واتساب</button>
+      <div style="height:8px"></div>
+      <button class="btn ghost" id="saveOnly">سجّل على الجهاز بس</button>
+    </div>
+
+    <div class="card">
+      <h2>تسجيلاتك على الجهاز <span class="pill" id="regCount">0</span></h2>
+      <div id="regList" class="muted">مفيش تسجيلات لسه.</div>
+    </div>
+  </section>
+
+  <!-- ===== SOURCES ===== -->
+  <section class="screen" id="s-src">
+    <div class="card">
+      <h2>الأرقام ومصادرها</h2>
+      <p class="muted" style="margin-top:-4px">كل رقم في التطبيق مصدره منشور ومكتوب هنا بلينكه. الأرقام المحسوبة مكتوب جنبها إنها محسوبة.</p>
+      <table class="src" id="srcTable"></table>
+    </div>
+    <div class="card">
+      <h2>إيه اللي التطبيق مش بيدّعيه</h2>
+      <ul class="muted" style="padding-right:18px;margin:0">
+        <li>مفيش قايمة رسمية منشورة بأسماء مواقع التجميع وعناوينها، فالدليل بيتبني بالتسجيل ومش بيدّعي إنه كامل.</li>
+        <li>الأسعار بتتغير كل موسم ومكان؛ الرقم الافتراضي مدى منشور، والفلاح بيعدّله على اللي متاح له.</li>
+        <li>التطبيق مش متصل بمنظومة وزارة البيئة ولا بيصدر موافقات؛ الموافقة الرسمية لتجميع القش بتتصدر من جهاز تنظيم إدارة المخلفات (WIMS).</li>
+        <li>مفيش أي رقم عن عدد الفلاحين اللي استخدموا التطبيق لأنه لسه منشور جديد.</li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  قشّك — أحمد سلامه، طنطا، الغربية · 01206984448 · آخر تحديث للأرقام: 19 ديسمبر 2026
+</footer>
+
+<nav class="tabs">
+  <button data-s="s-calc" class="on"><span class="ic"><svg width="21" height="21"><use href="#i-calc"/></svg></span>احسب</button>
+  <button data-s="s-dir"><span class="ic"><svg width="21" height="21"><use href="#i-pin"/></svg></span>الدليل</button>
+  <button data-s="s-reg"><span class="ic"><svg width="21" height="21"><use href="#i-pen"/></svg></span>سجّل</button>
+  <button data-s="s-src"><span class="ic"><svg width="21" height="21"><use href="#i-doc"/></svg></span>المصادر</button>
+</nav>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ================= DATA (كل رقم ومصدره) ================= */
+const OWNER_WA = "201206984448";
+
+const GOVS = [
+  {id:"gharbia", name:"الغربية", licensed:40600, planted:131408, sites:null,
+   note:"131,408 فدان أرز منزرعة فعليًا (المحافظ، 24 سبتمبر 2026) مقابل 40,600 فدان مرخّص بها (قرار الري 32/2026)."},
+  {id:"sharqia", name:"الشرقية", licensed:127850, planted:null, sites:216,
+   note:"216 موقع تجميع معلن (المصري اليوم، 4 أكتوبر 2026)."},
+  {id:"kafr", name:"كفر الشيخ", licensed:189800, planted:null, sites:null, note:"أكبر محافظة أرز مرخّصة 2026."},
+  {id:"dakahlia", name:"الدقهلية", licensed:182550, planted:null, sites:305,
+   note:"305 مواقع تجميع (الأهرام اليومي)."},
+  {id:"beheira", name:"البحيرة", licensed:106650, planted:null, sites:null, note:""},
+  {id:"damietta", name:"دمياط", licensed:42000, planted:null, sites:null, note:""},
+  {id:"qalyubia", name:"القليوبية", licensed:0, planted:null, sites:null,
+   note:"القليوبية مش من المحافظات المرخّص لها بزراعة الأرز في قرار الري 32/2026."},
+  {id:"other", name:"محافظة تانية", licensed:null, planted:null, sites:null, note:""}
+];
+
+/* المواقع اللي اتعلن عنها بالاسم في مصدر منشور */
+const OFFICIAL_SITES = [
+  {gov:"gharbia", name:"موقع تجميع قش الأرز — قرية بشبيش", markaz:"مركز طنطا", type:"موقع تجميع",
+   lat:30.7885, lon:31.0019, approx:true,
+   src:"الدستور، 24 سبتمبر 2026", srcUrl:"https://www.dostor.org/5714221"},
+  {gov:"sharqia", name:"موقع الجوسق — مركز بلبيس (2 فدان)", markaz:"بلبيس", type:"موقع تجميع وكبس",
+   lat:30.4167, lon:31.5667, approx:true,
+   src:"المصري اليوم، 4 أكتوبر 2026", srcUrl:"https://www.almasryalyoum.com/news/details/4374570"}
+];
+
+const SOURCES = [
+  ["الفدان الواحد بينتج 2 طن قش أرز", "وزارة الزراعة واستصلاح الأراضي (رئيس قطاع الإرشاد)", "https://www.elwatannews.com/news/details/1455743", "official"],
+  ["إجمالي قش الأرز في مصر 2–2.5 مليون طن سنويًا", "وزارة الزراعة واسترشاد", "https://www.elwatannews.com/news/details/1455743", "official"],
+  ["2.45 مليون طن قش اتجمعوا موسم 2026 (1 سبتمبر–31 أكتوبر)", "وزارة التنمية المحلية والبيئة", "https://www.cairo24.com/2524358", "official"],
+  ["نقاط الحرق المكشوف نزلت 15.5% (1015 مقابل 1202) و623 محضر مخالفة", "وزارة التنمية المحلية والبيئة", "https://www.cairo24.com/2524358", "official"],
+  ["المساحة المرخّص لها بزراعة الأرز 2026: 724,200 فدان في 9 محافظات", "قرار وزير الموارد المائية والري 32/2026 — الوقائع المصرية", "https://www.youm7.com/story/2026/4/23/%D9%88%D8%B2%D9%8A%D8%B1-%D8%A7%D9%84%D8%B1%D9%89-%D8%B2%D8%B1%D8%A7%D8%B9%D8%A9-%D8%A7%D9%84%D8%A3%D8%B1%D8%B2-%D9%81%D9%89-724-%D8%A3%D9%84%D9%81-%D9%81%D8%AF%D8%A7%D9%86-%D8%A7%D9%84%D8%B9%D8%A7%D9%85-%D8%A7%D9%84%D8%AD%D8%A7%D9%84%D9%89/7388337", "official"],
+  ["الغربية: 131,408 فدان أرز منزرعة موسم 2026", "محافظ الغربية (الدستور)", "https://www.dostor.org/5714221", "official"],
+  ["الشرقية: 216 موقع تجميع قش أرز", "المصري اليوم", "https://www.almasryalyoum.com/news/details/4374570", "official"],
+  ["سعر الطن المنشور: 250 جنيه", "وزارة الزراعة (الوطن)", "https://www.elwatannews.com/news/details/1455743", "official"],
+  ["سعر الطن المنشور: 500–800 جنيه", "Banker، ديسمبر 2025", "https://www.banker.news/118588", "press"],
+  ["سعر المزارع: 50–100 جنيه للطن", "البلاد، أغسطس 2025 (شكوى مزارعين)", "https://www.elbalad.news/6672537", "press"],
+  ["الحرق المكشوف مخالف — قانون تنظيم إدارة المخلفات 202/2020 مادة 20", "وزارة البيئة (كايرو 24)", "https://www.cairo24.com/2524358", "official"],
+  ["موافقات تجميع قش الأرز بتتصدر من جهاز تنظيم إدارة المخالفات (WIMS)", "جهاز تنظيم إدارة المخلفات", "https://wims.wmra.gov.eg/ar/rice-straw/", "official"]
+];
+
+/* ================= HELPERS ================= */
+const $ = (s)=>document.querySelector(s);
+const nf = new Intl.NumberFormat("en-US");
+const fmt = (n)=> nf.format(Math.round(n));
+const money = (n)=> fmt(n) + " جنيه";
+
+function toast(msg){
+  const t = $("#toast"); t.textContent = msg; t.classList.add("show");
+  clearTimeout(t._h); t._h = setTimeout(()=>t.classList.remove("show"), 2600);
+}
+
+/* hash routing */
+function show(id){
+  if(!id) return;
+  const full = id.startsWith("s-") ? id : "s-"+id;
+  document.querySelectorAll("nav.tabs button").forEach(x=>x.classList.toggle("on", x.dataset.s===full));
+  document.querySelectorAll(".screen").forEach(x=>x.classList.toggle("active", x.id===full));
+  window.scrollTo({top:0});
+}
+window.addEventListener("hashchange", ()=>{ if(location.hash) show(location.hash.slice(1)); });
+
+/* tabs */
+document.querySelectorAll("nav.tabs button").forEach(b=>{
+  b.addEventListener("click", ()=>{
+    document.querySelectorAll("nav.tabs button").forEach(x=>x.classList.remove("on"));
+    b.classList.add("on");
+    document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
+    $("#"+b.dataset.s).classList.add("active");
+    history.replaceState(null,"","#"+b.dataset.s);
+    window.scrollTo({top:0,behavior:"smooth"});
+  });
+});
+
+/* ================= CALCULATOR ================= */
+const govSel = $("#gov"), rgovSel = $("#rgov");
+GOVS.forEach(g=>{
+  govSel.insertAdjacentHTML("beforeend", `<option value="${g.id}">${g.name}</option>`);
+  rgovSel.insertAdjacentHTML("beforeend", `<option value="${g.id}">${g.name}</option>`);
+});
+govSel.value = "gharbia";
+
+function calc(){
+  const fed = parseFloat($("#fed").value)||0;
+  const price = parseFloat($("#price").value)||0;
+  const haul = parseFloat($("#haul").value)||0;
+  $("#pricev").textContent = money(price);
+  $("#haulv").textContent = money(haul);
+
+  const tons = fed*2;
+  const gross = tons*price;
+  const transport = tons*haul;
+  const net = gross - transport;
+
+  $("#calcOut").innerHTML = `
+    <div class="lbl">صافي اللي في جيبك لو بعت القش</div>
+    <div class="big">${money(net)}</div>
+    <div style="height:10px"></div>
+    <div class="row"><span>طن القش المتوقع</span><b>${fmt(tons)} طن</b></div>
+    <div class="row"><span>قيمة البيع (${fmt(tons)} طن × ${fmt(price)})</span><b>${money(gross)}</b></div>
+    <div class="row"><span>النقل (${fmt(tons)} طن × ${fmt(haul)})</span><b>− ${money(transport)}</b></div>
+    <div class="row"><span>لو حرقت</span><b>0 جنيه + مخالفة</b></div>
+  `;
+
+  const g = GOVS.find(x=>x.id===govSel.value) || {};
+  let html = `<h2>لو كل المحافظة باعت</h2>`;
+  if(g.licensed && g.licensed>0){
+    const areaTons = g.licensed*2;
+    html += `<p class="muted" style="margin-top:-4px">على المساحة المرخّص لها في ${g.name} (${fmt(g.licensed)} فدان × 2 طن) = <b>${fmt(areaTons)} طن</b>، يعني حوالي <b>${money(areaTons*price)}</b> بالسعر اللي اخترته.</p>`;
+    html += `<p class="muted"><span class="badge est">محسوب</span> الرقم ده حساب من مساحة رسمية × إنتاجية رسمية، مش إحصاء منشور.</p>`;
+  } else {
+    html += `<p class="muted">${g.note || "مفيش مساحة أرز مرخّص لها في المحافظة دي في قرار 2026."}</p>`;
+  }
+  if(g.note && g.licensed) html += `<p class="muted">${g.note}</p>`;
+  $("#govPotential").innerHTML = html;
+}
+["fed","price","haul"].forEach(id=>$("#"+id).addEventListener("input",calc));
+govSel.addEventListener("change",calc);
+
+/* ================= DIRECTORY ================= */
+function govCards(){
+  const box = $("#govCards");
+  box.innerHTML = GOVS.filter(g=>g.id!=="other").map(g=>{
+    const tons = g.licensed ? fmt(g.licensed*2)+" طن قش (مرخّص)" : "—";
+    return `<div class="govcard">
+      <div class="head"><div class="big">${g.name}</div>
+      <div class="pill ${g.sites?"off":""}">${g.sites? g.sites+" موقع معلن" : "عدد المواقع غير معلن"}</div></div>
+      <div class="meta muted" style="font-size:12.5px;margin-top:4px">
+        مساحة مرخّصة: ${g.licensed? fmt(g.licensed)+" فدان" : "—"} · ${tons}
+      </div>
+      ${g.note? `<div class="muted" style="margin-top:4px">${g.note}</div>`:""}
+    </div>`;
+  }).join("");
+}
+
+let userPos = null;
+function hav(a,b,c,d){
+  const R=6371, dLat=(c-a)*Math.PI/180, dLon=(d-b)*Math.PI/180;
+  const s = Math.sin(dLat/2)**2 + Math.cos(a*Math.PI/180)*Math.cos(c*Math.PI/180)*Math.sin(dLon/2)**2;
+  return 2*R*Math.asin(Math.sqrt(s));
+}
+
+function getRegs(){
+  try { return JSON.parse(localStorage.getItem("qashshak_regs")||"[]"); } catch(e){ return []; }
+}
+function setRegs(a){ try{ localStorage.setItem("qashshak_regs", JSON.stringify(a)); }catch(e){} }
+
+function allSites(){
+  const regs = getRegs().map(r=>({
+    gov:r.gov, name:r.name+" — "+(r.type||"تسجيل"), markaz:r.markaz||"", type:r.type||"",
+    price:r.price, qty:r.qty, lat:null, lon:null, reg:true, phone:r.phone
+  }));
+  return OFFICIAL_SITES.map(s=>({...s, reg:false})).concat(regs);
+}
+
+function renderSites(){
+  const list = allSites();
+  if(userPos){
+    list.forEach(s=>{ if(s.lat!=null) s.dist = hav(userPos.lat,userPos.lon,s.lat,s.lon); });
+    list.sort((a,b)=> (a.dist??1e9)-(b.dist??1e9));
+  }
+  $("#siteList").innerHTML = list.length ? list.map(s=>{
+    const g = GOVS.find(x=>x.id===s.gov)?.name || "";
+    const dist = (s.dist!=null) ? `<div class="dist">${s.dist.toFixed(1)} كم${s.approx?" ≈":""}</div>` : "";
+    const price = s.price ? ` · السعر: ${fmt(s.price)} جنيه/طن` : "";
+    const srcLine = s.reg
+      ? `<span class="pill reg">مسجل من صاحب الموقع</span>`
+      : `<span class="pill off">مصدر رسمي/صحفي</span> <a href="${s.srcUrl}" target="_blank" rel="noopener">${s.src}</a>`;
+    return `<div class="site">
+      <div class="ic"><svg width="20" height="20"><use href="#${s.reg?"i-pen":"i-pin"}"/></svg></div>
+      <div class="body">
+        <div class="name">${s.name}</div>
+        <div class="meta">${g}${s.markaz?" · "+s.markaz:""}${s.type?" · "+s.type:""}${price}</div>
+        <div class="meta" style="margin-top:3px">${srcLine}${s.approx? ' · <span class="badge est">إحداثيات تقريبية (مركز المدينة)</span>':''}</div>
+      </div>
+      ${dist}
+    </div>`;
+  }).join("") : `<div class="muted">مفيش مواقع مسجلة لسه.</div>`;
+}
+
+$("#locBtn").addEventListener("click", ()=>{
+  if(!navigator.geolocation){ $("#locMsg").textContent = "المتصفح مش بيدعم تحديد الموقع."; return; }
+  $("#locMsg").textContent = "بحدد موقعك…";
+  navigator.geolocation.getCurrentPosition(
+    (p)=>{ userPos={lat:p.coords.latitude, lon:p.coords.longitude};
+           $("#locMsg").textContent = "اترتب حسب قربك. المسافات خط مستقيم للمواقع اللي ليها إحداثيات.";
+           renderSites(); },
+    (e)=>{ $("#locMsg").textContent = "مقدرتش أحدد موقعك. الترتيب هيفضل حسب المحافظة."; },
+    {timeout:8000, maximumAge:60000}
+  );
+});
+
+/* ================= REGISTER ================= */
+function regText(r){
+  return `تسجيل في تطبيق قشّك\n`+
+    `النوع: ${r.type}\n`+
+    `الاسم: ${r.name}\n`+
+    `الموبايل: ${r.phone}\n`+
+    `المحافظة: ${r.govName}\n`+
+    `المركز: ${r.markaz||"—"}\n`+
+    `الكمية: ${r.qty? r.qty+" طن":"—"}\n`+
+    `السعر: ${r.price? r.price+" جنيه/طن":"—"}\n`+
+    `ملاحظة: ${r.note||"—"}\n`+
+    `التاريخ: ${new Date().toLocaleDateString("ar-EG")}`;
+}
+
+function collect(){
+  const type = $("#rtype").value;
+  const name = $("#rname").value.trim();
+  const phone = $("#rphone").value.trim();
+  if(!name){ toast("اكتب الاسم الأول"); return null; }
+  if(!/^01[0-9]{9}$/.test(phone.replace(/\s|-/g,""))){ toast("رقم الموبايل مش مظبوط (11 رقم يبدأ بـ01)"); return null; }
+  const govId = $("#rgov").value;
+  return {
+    type, name, phone,
+    gov: govId,
+    govName: GOVS.find(g=>g.id===govId)?.name || "",
+    markaz: $("#rmarkaz").value.trim(),
+    qty: $("#rqty").value.trim(),
+    price: $("#rprice").value.trim(),
+    note: $("#rnote").value.trim(),
+    ts: Date.now()
+  };
+}
+
+function saveReg(r){
+  const a = getRegs(); a.unshift(r); setRegs(a); renderRegs();
+}
+
+function renderRegs(){
+  const a = getRegs();
+  $("#regCount").textContent = a.length;
+  $("#regList").innerHTML = a.length ? a.map(r=>`
+    <div class="reg-item"><b>${r.name}</b> — ${r.type} · ${r.govName}${r.markaz?" / "+r.markaz:""}
+      <div class="muted">${r.qty? r.qty+" طن · ":""}${r.price? fmt(r.price)+" جنيه/طن":""} ${r.phone?" · "+r.phone:""}</div>
+    </div>`).join("") : `<div class="muted">مفيش تسجيلات لسه.</div>`;
+}
+
+$("#sendWa").addEventListener("click", ()=>{
+  const r = collect(); if(!r) return;
+  saveReg(r);
+  const url = "https://wa.me/"+OWNER_WA+"?text="+encodeURIComponent(regText(r));
+  window.open(url, "_blank");
+  toast("اتسجل على جهازك، وواتساب اتفتح بالرسالة");
+  renderSites();
+});
+
+$("#saveOnly").addEventListener("click", ()=>{
+  const r = collect(); if(!r) return;
+  saveReg(r); toast("اتسجل على جهازك"); renderSites();
+});
+
+/* ================= SOURCES ================= */
+$("#srcTable").innerHTML = SOURCES.map(([claim,src,url,kind])=>`
+  <tr><td>${claim}<div class="muted" style="margin-top:2px">${src}</div></td>
+  <td><a href="${url}" target="_blank" rel="noopener">المصدر</a></td></tr>`).join("");
+
+/* ================= INIT ================= */
+calc(); govCards(); renderSites(); renderRegs();
+if(location.hash) show(location.hash.slice(1));
+</script>
+</body>
+</html>
